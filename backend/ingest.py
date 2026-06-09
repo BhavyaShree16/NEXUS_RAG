@@ -1,19 +1,11 @@
-# backend/ingest.py
-
 import os
-import fitz                     # PyMuPDF — reads PDFs
-from docx import Document       # reads DOCX
+import fitz                     
+from docx import Document       
 from PIL import Image
 from models import IngestResponse
 from embedder import embed_text, embed_image
 from vectorstore import add_chunks
 
-# ─────────────────────────────────────────────
-# Load Whisper ONCE at startup — loading takes
-# ~10 seconds so we do it here, not per request.
-# "base" model = good speed/accuracy balance.
-# Switch to "small" for better accuracy if needed.
-# ─────────────────────────────────────────────
 try:
     import faster_whisper
     from faster_whisper import WhisperModel
@@ -187,8 +179,6 @@ def _process_audio(file_path: str, filename: str, username: str) -> IngestRespon
             })
             buffer = ""
             buffer_start = start
-
-    # Save any remaining text in buffer
     if buffer.strip():
         ts = f"{int(buffer_start//60):02d}:{int(buffer_start%60):02d}"
         all_chunks.append({
