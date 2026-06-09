@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+backend/venv/
+
+# Chroma DB
+backend/chroma_db/
+
+# Uploaded files
+backend/uploaded_files/
+
+# Node
+frontend/node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Optional
+*.log

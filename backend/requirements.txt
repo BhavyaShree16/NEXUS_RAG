@@ -1,0 +1,92 @@
+# ============================================================
+# MULTIMODAL RAG SYSTEM — requirements.txt
+# Install with: pip install -r requirements.txt
+# ============================================================
+
+# ── 1. WEB FRAMEWORK ─────────────────────────────────────────
+# FastAPI is your backend server
+fastapi==0.111.0
+
+# Uvicorn runs the FastAPI server
+uvicorn==0.29.0
+
+# Allows FastAPI to receive file uploads from React
+python-multipart==0.0.9
+
+# ── 2. DOCUMENT READING ──────────────────────────────────────
+# Reads PDFs page by page, extracts text + metadata
+PyMuPDF==1.24.3
+
+# Reads Word (.docx) documents, extracts paragraphs
+python-docx==1.1.2
+
+# ── 3. AUDIO TRANSCRIPTION ───────────────────────────────────
+# OpenAI Whisper — runs 100% OFFLINE, converts audio to text
+# Supports mp3, wav, m4a, ogg, flac
+faster-whisper==1.0.3
+
+# Whisper needs this to decode audio files
+ffmpeg-python==0.2.0
+
+# ── 4. IMAGE EMBEDDINGS (CLIP) ────────────────────────────────
+# PyTorch — needed to run CLIP and sentence-transformers
+# CPU version (works on all machines, no GPU needed)
+torch==2.3.0
+torchvision==0.18.0
+
+# Hugging Face library — loads CLIP model for image embeddings
+transformers==4.41.1
+
+# Opens and processes image files (jpg, png, webp, etc.)
+Pillow==10.3.0
+
+# ── 5. TEXT EMBEDDINGS ────────────────────────────────────────
+# Converts text chunks into vectors (embeddings)
+# Model used: all-MiniLM-L6-v2 (80MB, fast, offline)
+sentence-transformers==3.0.0
+
+# ── 6. VECTOR DATABASE ───────────────────────────────────────
+# ChromaDB — stores and searches embeddings offline
+# Persists to disk like SQLite, no server needed
+chromadb==0.5.0
+
+# ── 7. LLM INTEGRATION ───────────────────────────────────────
+# LangChain core — connects retrieval + LLM together
+langchain==0.2.3
+langchain-community==0.2.3
+
+# Connects LangChain to Ollama (your offline Mistral LLM)
+langchain-ollama==0.1.0
+
+# ── 8. RERANKING ─────────────────────────────────────────────
+# Cross-encoder reranker — improves retrieval accuracy
+# Model: cross-encoder/ms-marco-MiniLM-L-6-v2 (offline)
+# Already included via sentence-transformers above
+
+# ── 9. AGENTIC RAG ───────────────────────────────────────────
+# LangChain agents — lets the LLM decide which tool to call
+# Already included via langchain above
+
+# ── 10. DATASET GENERATION (create sample files) ─────────────
+# Generates PDF files programmatically for your dataset
+reportlab==4.2.0
+
+# Generates audio from text scripts (for your sample dataset)
+gTTS==2.5.1
+
+# Generates charts/images for your sample dataset
+matplotlib==3.9.0
+numpy==1.26.4
+
+# ── 11. UTILITIES ─────────────────────────────────────────────
+# Load environment variables from .env file
+python-dotenv==1.0.1
+
+# HTTP requests (used internally by many packages)
+requests==2.32.2
+
+# Better JSON handling
+orjson==3.10.3
+
+# Async support for FastAPI
+httpx==0.27.0
